@@ -21,6 +21,6 @@ if (process.env.NODE_ENV === 'production') {
   });
 }
 
-const PORT = parseInt(Math.random() * 4000 + 1000);
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
