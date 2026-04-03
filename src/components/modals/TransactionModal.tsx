@@ -89,7 +89,7 @@ export function TransactionModal({
                         <button onClick={() => setTokenAmount(Math.max(1, tokenAmount - 1))} className="bg-gray-700 text-white px-3 py-2 rounded-l-md hover:bg-gray-600">
                           -
                         </button>
-                        <input type="number" value={tokenAmount} onChange={e => setTokenAmount(parseInt(e.target.value) || 1)} min="1" className="bg-gray-700 text-white text-center py-2 w-20 focus:outline-none" />
+                        <input type="number" value={tokenAmount} onChange={e => setTokenAmount(parseInt(e.target.value) || 1)} min="1" data-testid="token-amount-input" className="bg-gray-700 text-white text-center py-2 w-20 focus:outline-none" />
                         <button onClick={() => setTokenAmount(tokenAmount + 1)} className="bg-gray-700 text-white px-3 py-2 rounded-r-md hover:bg-gray-600">
                           +
                         </button>
@@ -115,7 +115,7 @@ export function TransactionModal({
                       </div>
                     </div>
                   </div>
-                  <Button onClick={handleTransaction} fullWidth>
+                  <Button onClick={handleTransaction} fullWidth data-testid="confirm-purchase-btn">
                     Confirm Purchase
                   </Button>
                 </>}
@@ -148,7 +148,7 @@ export function TransactionModal({
             }} className="mx-auto mb-4 text-green-400">
                     <CheckCircleIcon size={48} />
                   </motion.div>
-                  <h4 className="text-xl font-medium text-white mb-2">
+                  <h4 className="text-xl font-medium text-white mb-2" data-testid="purchase-success-message">
                     Purchase Successful!
                   </h4>
                   <p className="text-gray-300 mb-6">

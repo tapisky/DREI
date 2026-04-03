@@ -11,6 +11,7 @@ type ButtonProps = {
   type?: 'button' | 'submit' | 'reset';
   icon?: React.ReactNode;
   className?: string; // ✅ Add support
+  'data-testid'?: string;
 };
 
 export function Button({
@@ -23,6 +24,7 @@ export function Button({
   type = 'button',
   icon,
   className = '', // ✅ Add default value
+  'data-testid': dataTestId,
 }: ButtonProps) {
   const baseStyles = 'inline-flex items-center justify-center rounded-md font-medium focus:outline-none transition-colors';
   const variantStyles = {
@@ -44,6 +46,7 @@ export function Button({
       type={type}
       onClick={onClick}
       disabled={disabled}
+      data-testid={dataTestId}
       whileTap={{ scale: disabled ? 1 : 0.97 }}
       whileHover={{ scale: disabled ? 1 : 1.03 }}
       className={`

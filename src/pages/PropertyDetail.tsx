@@ -197,6 +197,7 @@ export default function PropertyDetail() {
                   <Button
                     fullWidth
                     size="lg"
+                    data-testid="buy-tokens-btn"
                     disabled={!isConnected || property.status !== 'Available'}
                     onClick={() => setIsTransactionModalOpen(true)}
                   >

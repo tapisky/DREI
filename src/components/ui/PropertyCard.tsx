@@ -23,7 +23,7 @@ export function PropertyCard({
   }} transition={{
     type: 'spring',
     stiffness: 300
-  }} className="bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 group" onHoverStart={() => setIsHovered(true)} onHoverEnd={() => setIsHovered(false)}>
+  }} className="bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-700 group" onHoverStart={() => setIsHovered(true)} onHoverEnd={() => setIsHovered(false)} data-testid={`property-card-${property.id}`}>
       <Link to={`/property/${property.id}`}>
         <div className="relative">
           <img src={property.imageUrl} alt={property.title} className="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105" />

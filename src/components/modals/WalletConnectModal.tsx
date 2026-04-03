@@ -55,7 +55,7 @@ export function WalletConnectModal({
               scale: 1.02
             }} whileTap={{
               scale: 0.98
-            }} onClick={handleConnect} className="bg-gray-700 hover:bg-gray-600 w-full p-4 rounded-lg flex items-center justify-between transition-colors">
+            }} onClick={handleConnect} data-testid="wallet-option-metamask" className="bg-gray-700 hover:bg-gray-600 w-full p-4 rounded-lg flex items-center justify-between transition-colors">
                   <div className="flex items-center">
                     <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" alt="MetaMask" className="w-8 h-8 mr-3" />
                     <div>
@@ -71,7 +71,7 @@ export function WalletConnectModal({
               scale: 1.02
             }} whileTap={{
               scale: 0.98
-            }} onClick={handleConnect} className="bg-gray-700 hover:bg-gray-600 w-full p-4 rounded-lg flex items-center justify-between transition-colors">
+            }} onClick={handleConnect} data-testid="wallet-option-walletconnect" className="bg-gray-700 hover:bg-gray-600 w-full p-4 rounded-lg flex items-center justify-between transition-colors">
                   <div className="flex items-center">
                     <div className="w-8 h-8 mr-3 bg-blue-500 rounded-lg flex items-center justify-center">
                       <WalletIcon size={20} className="text-white" />

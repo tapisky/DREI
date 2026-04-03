@@ -57,6 +57,7 @@ export function Navbar() {
                     <Link
                       key={link.path}
                       to={link.path}
+                      data-testid={`nav-${link.name.toLowerCase()}`}
                       className={`${
                         pathname === link.path
                           ? 'bg-gray-700 text-white'
@@ -84,7 +85,7 @@ export function Navbar() {
                     </Button>
                   </div>
                 ) : (
-                  <Button onClick={() => setIsModalOpen(true)}>
+                  <Button onClick={() => setIsModalOpen(true)} data-testid="connect-wallet-btn">
                     Connect Wallet
                   </Button>
                 )}
