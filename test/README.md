@@ -56,11 +56,49 @@ npx wdio run wdio.conf.js --spec test/specs/buyTokenFlow.test.js
 
 ```
 test/
+├── pages/                       # Page Object Model (POM) classes
+│   ├── BasePage.js              # Base class with common functionality and retry mechanisms
+│   ├── HomePage.js              # Home page selectors and methods
+│   ├── BrowsePage.js            # Browse properties page selectors and methods
+│   ├── PropertyDetailPage.js    # Property detail page selectors and methods
+│   ├── TransactionModal.js      # Transaction modal selectors and methods
+│   └── WalletConnectModal.js    # Wallet connection modal selectors and methods
 ├── specs/
-│   └── buyTokenFlow.test.js    # Token purchase flow tests
-├── wdio.conf.js                # WebdriverIO configuration
-└── wdio.shared.conf.js         # Shared configuration
+│   └── buyTokenFlow.test.js     # Token purchase flow tests
+├── selenium.md                  # Selenium/WebdriverIO documentation
+├── wdio.conf.js                 # WebdriverIO configuration
+└── wdio.shared.conf.js          # Shared configuration
 ```
+
+### Page Object Model (POM)
+
+The `pages/` directory contains Page Object Model classes that encapsulate page elements and interactions:
+
+- **BasePage.js**: Abstract base class providing common utilities
+  - `waitUntilWithRetry()`: Helper function for resilient waits with configurable retries
+  - Common selectors and methods shared across all page objects
+
+- **HomePage.js**: Home page interactions
+  - Connect wallet button selector
+  - Page navigation and load verification
+
+- **BrowsePage.js**: Properties browse page
+  - Property listing selectors
+  - Browsing and filtering interactions
+
+- **PropertyDetailPage.js**: Individual property details
+  - Property information selectors 
+  - Buy button and property actions
+
+- **TransactionModal.js**: Transaction confirmation modal
+  - Modal selectors
+  - Transaction submission and confirmation
+
+- **WalletConnectModal.js**: Wallet connection interface
+  - Wallet selection buttons
+  - Connection flow interactions
+
+Each page class extends `BasePage` and encapsulates selectors and methods specific to that page/component.
 
 ## Test Scenarios
 
